@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --surface-0: 248 250 252;
+  --surface-1: 255 255 255;
+  --surface-2: 241 245 249;
+  --surface-3: 226 232 240;
+  --surface-4: 203 213 225;
+
+  --ink-50: 2 6 23;
+  --ink-100: 15 23 42;
+  --ink-200: 30 41 59;
+  --ink-300: 51 65 85;
+  --ink-400: 71 85 105;
+  --ink-500: 100 116 139;
+  --ink-600: 148 163 184;
+  --ink-700: 203 213 225;
+  --ink-800: 226 232 240;
+  --ink-900: 241 245 249;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --surface-0: 11 14 20;
+  --surface-1: 17 22 33;
+  --surface-2: 23 29 43;
+  --surface-3: 30 38 56;
+  --surface-4: 39 49 71;
+
+  --ink-50: 248 250 252;
+  --ink-100: 241 245 249;
+  --ink-200: 226 232 240;
+  --ink-300: 203 213 225;
+  --ink-400: 148 163 184;
+  --ink-500: 100 116 139;
+  --ink-600: 71 85 105;
+  --ink-700: 51 65 85;
+  --ink-800: 30 41 59;
+  --ink-900: 15 23 42;
+}
+
+@layer base {
+  html {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-size: 16px;
+  }
+
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: rgb(var(--surface-0));
+    color: rgb(var(--ink-200));
+    font-size: 14px;
+  }
+}
+
+.app-drag {
+  -webkit-app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Adaptive scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.48);
+}
+
+/* CodeMirror sizing */
+.cm-editor {
+  height: 100%;
+  font-family: 'JetBrains Mono', 'SF Mono', Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.cm-scroller {
+  overflow: auto;
+}

@@ -1,0 +1,68 @@
+export const IPC_CHANNELS = {
+  // Store & Vault
+  STORE_GET_BOOTSTRAP: 'store:get-bootstrap',
+  STORE_SAVE_ENVIRONMENT: 'store:save-environment',
+  STORE_DELETE_ENVIRONMENT: 'store:delete-environment',
+  STORE_SAVE_FOLDER: 'store:save-folder',
+  STORE_DELETE_FOLDER: 'store:delete-folder',
+  STORE_SAVE_CONNECTION: 'store:save-connection',
+  STORE_DELETE_CONNECTION: 'store:delete-connection',
+  STORE_SAVE_QUERY: 'store:save-query',
+  STORE_DELETE_QUERY: 'store:delete-query',
+  STORE_LIST_HISTORY: 'store:list-history',
+  STORE_CLEAR_HISTORY: 'store:clear-history',
+  STORE_SAVE_WORKSPACE: 'store:save-workspace',
+  STORE_EXPORT_TEMPLATE: 'store:export-template',
+  STORE_IMPORT_TEMPLATE: 'store:import-template',
+  STORE_EXPORT_BACKUP: 'store:export-backup',
+  STORE_IMPORT_BACKUP: 'store:import-backup',
+
+  // WebContentsView Manager
+  WEBVIEW_ATTACH: 'webview:attach',
+  WEBVIEW_SYNC_BOUNDS: 'webview:sync-bounds',
+  WEBVIEW_HIDE: 'webview:hide',
+  WEBVIEW_DESTROY: 'webview:destroy',
+  WEBVIEW_NAVIGATE: 'webview:navigate',
+  WEBVIEW_RELOAD: 'webview:reload',
+  WEBVIEW_GO_BACK: 'webview:go-back',
+  WEBVIEW_GO_FORWARD: 'webview:go-forward',
+  WEBVIEW_SLEEP: 'webview:sleep',
+  WEBVIEW_WAKE: 'webview:wake',
+  WEBVIEW_SET_PINNED: 'webview:set-pinned',
+  WEBVIEW_SET_OVERLAY_DEPTH: 'webview:set-overlay-depth',
+  WEBVIEW_FIND_IN_PAGE: 'webview:find-in-page',
+  WEBVIEW_STOP_FIND: 'webview:stop-find',
+  WEBVIEW_OPEN_DEVTOOLS: 'webview:open-devtools',
+  WEBVIEW_CLEAR_SESSION: 'webview:clear-session',
+  WEBVIEW_STATE_EVENT: 'webview:state-event',
+
+  // Native DB Driver
+  DB_TEST_CONNECTION: 'db:test-connection',
+  DB_LIST_DATABASES: 'db:list-databases',
+  DB_LIST_TABLES: 'db:list-tables',
+  DB_DESCRIBE_TABLE: 'db:describe-table',
+  DB_ANALYZE_SQL: 'db:analyze-sql',
+  DB_EXECUTE_QUERY: 'db:execute-query',
+  DB_CANCEL_QUERY: 'db:cancel-query',
+  DB_UPDATE_ROW: 'db:update-row',
+  DB_EXPORT_RESULT: 'db:export-result',
+
+  // Native Kafka Driver
+  KAFKA_TEST_CONNECTION: 'kafka:test-connection',
+  KAFKA_LIST_TOPICS: 'kafka:list-topics',
+  KAFKA_GET_TOPIC_OFFSETS: 'kafka:get-topic-offsets',
+  KAFKA_LIST_CONSUMER_GROUPS: 'kafka:list-consumer-groups',
+  KAFKA_GET_GROUP_LAG: 'kafka:get-group-lag',
+  KAFKA_FETCH_MESSAGES: 'kafka:fetch-messages',
+  KAFKA_PRODUCE_MESSAGE: 'kafka:produce-message',
+
+  // App & OS Dialogs
+  APP_GET_INFO: 'app:get-info',
+  APP_SET_THEME: 'app:set-theme',
+  APP_THEME_CHANGED: 'app:theme-changed',
+  APP_TOGGLE_MAXIMIZE: 'app:toggle-maximize',
+  APP_FULLSCREEN_CHANGED: 'app:fullscreen-changed',
+  APP_PICK_FILE: 'app:pick-file',
+  APP_SAVE_FILE: 'app:save-file',
+  APP_OPEN_EXTERNAL: 'app:open-external'
+} as const

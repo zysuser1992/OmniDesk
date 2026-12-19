@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">OmniDesk symbol — Solar Prism</title>
+  <g id="symbol">
+    <path fill="#2563EB" d="M54 24H90V232H54A28 28 0 0 1 26 204V52A28 28 0 0 1 54 24Z"/>
+    <path fill="#10B981" d="M112 24H130A104 104 0 0 1 233.42 117H112Z"/>
+    <path fill="#F59E0B" d="M112 139H233.42A104 104 0 0 1 130 232H112Z"/>
+  </g>
+</svg>
