@@ -7,9 +7,10 @@
   "author": "OmniDesk",
   "license": "MIT",
   "scripts": {
-    "dev": "electron-vite dev",
+    "postinstall": "node scripts/patch-dev-app.mjs",
+    "dev": "node scripts/patch-dev-app.mjs && electron-vite dev",
     "build": "npm run typecheck && electron-vite build",
-    "preview": "electron-vite preview",
+    "preview": "node scripts/patch-dev-app.mjs && electron-vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "test": "vitest run",
     "test:watch": "vitest",
