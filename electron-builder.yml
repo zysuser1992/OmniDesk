@@ -1,5 +1,6 @@
 appId: com.omnidesk.workbench
 productName: OmniDesk
+npmRebuild: false
 directories:
   buildResources: build
   output: dist
