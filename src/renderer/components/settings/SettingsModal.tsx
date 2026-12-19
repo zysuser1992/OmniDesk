@@ -109,7 +109,7 @@ export const SettingsModal: React.FC = () => {
             </div>
             <div>
               <span className="text-slate-500">Keychain:</span>{' '}
-              {appInfo?.safeStorageAvailable ? 'Electron safeStorage (Active)' : 'Fallback'}
+              {appInfo?.safeStorageAvailable ? 'OS Keychain (Active)' : 'Fallback'}
             </div>
             <div>
               <span className="text-slate-500">Brand Identity:</span> Solar Prism

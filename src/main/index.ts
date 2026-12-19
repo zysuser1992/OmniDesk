@@ -5,6 +5,8 @@ import {
   BrowserWindow,
   dialog,
   ipcMain,
+  Menu,
+  type MenuItemConstructorOptions,
   nativeTheme,
   safeStorage,
   screen,
@@ -35,6 +37,11 @@ import { OmniStore } from './storage/database'
 import { SessionManager } from './session/session-manager'
 import { WebViewManager } from './window/webview-manager'
 import { WorkerBridge } from './worker-bridge'
+
+app.setName('OmniDesk')
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.omnidesk.workbench')
+}
 
 let mainWindow: BrowserWindow | null = null
 let lastNormalBounds: Electron.Rectangle | null = null
@@ -491,8 +498,86 @@ function registerIpcHandlers(): void {
   ipcMain.handle(IPC_CHANNELS.APP_OPEN_EXTERNAL, (_e, url: string) => shell.openExternal(url))
 }
 
+function setupApplicationMenu(iconPath?: string): void {
+  const appName = 'OmniDesk'
+  app.setAboutPanelOptions({
+    applicationName: appName,
+    applicationVersion: app.getVersion(),
+    version: '',
+    copyright: '© OmniDesk',
+    iconPath
+  })
+
+  const isMac = process.platform === 'darwin'
+  const template: MenuItemConstructorOptions[] = [
+    ...(isMac
+      ? [
+          {
+            label: appName,
+            submenu: [
+              { role: 'about' as const, label: `About ${appName}` },
+              { type: 'separator' as const },
+              { role: 'services' as const },
+              { type: 'separator' as const },
+              { role: 'hide' as const, label: `Hide ${appName}` },
+              { role: 'hideOthers' as const },
+              { role: 'unhide' as const },
+              { type: 'separator' as const },
+              { role: 'quit' as const, label: `Quit ${appName}` }
+            ]
+          }
+        ]
+      : []),
+    {
+      label: 'File',
+      submenu: [isMac ? { role: 'close' } : { role: 'quit', label: `Quit ${appName}` }]
+    },
+    {
+      label: 'Edit',
+      submenu: [
+        { role: 'undo' },
+        { role: 'redo' },
+        { type: 'separator' },
+        { role: 'cut' },
+        { role: 'copy' },
+        { role: 'paste' },
+        ...(isMac
+          ? [{ role: 'pasteAndMatchStyle' as const }, { role: 'delete' as const }, { role: 'selectAll' as const }]
+          : [{ role: 'delete' as const }, { type: 'separator' as const }, { role: 'selectAll' as const }])
+      ]
+    },
+    {
+      label: 'View',
+      submenu: [
+        { role: 'reload' },
+        { role: 'forceReload' },
+        { role: 'toggleDevTools' },
+        { type: 'separator' },
+        { role: 'resetZoom' },
+        { role: 'zoomIn' },
+        { role: 'zoomOut' },
+        { type: 'separator' },
+        { role: 'togglefullscreen' }
+      ]
+    },
+    {
+      label: 'Window',
+      submenu: [
+        { role: 'minimize' },
+        { role: 'zoom' },
+        ...(isMac
+          ? [{ type: 'separator' as const }, { role: 'front' as const }]
+          : [{ role: 'close' as const }])
+      ]
+    }
+  ]
+
+  Menu.setApplicationMenu(Menu.buildFromTemplate(template))
+}
+
 app.whenReady().then(async () => {
   app.setName('OmniDesk')
+  setupApplicationMenu(resolveAppIconPath())
 
   const dbPath = path.join(app.getPath('userData'), 'omnidesk.sqlite')
   const keychain = createElectronKeychainAdapter(safeStorage)

@@ -1,5 +1,6 @@
 {
   "name": "omnidesk",
+  "productName": "OmniDesk",
   "version": "0.1.0",
   "description": "OmniDesk - Hybrid Local Developer Workbench (MySQL/Doris, PostgreSQL, Oracle Thin, Kafka & Isolated WebView)",
   "main": "./out/main/index.js",

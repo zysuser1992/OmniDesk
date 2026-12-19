@@ -48,7 +48,7 @@ export const StatusBar: React.FC = () => {
           className="inline-flex items-center gap-1 text-slate-500"
           title={
             appInfo?.safeStorageAvailable
-              ? 'OS Keychain encryption active (Electron safeStorage)'
+              ? 'OS Keychain encryption active'
               : 'OS Keychain unavailable — local fallback active'
           }
         >

@@ -1,4 +1,5 @@
 import {
+  app,
   BrowserWindow,
   WebContentsView,
   shell
@@ -153,6 +154,13 @@ export class WebViewManager {
 
     if (entry.config.customUserAgent) {
       view.webContents.setUserAgent(entry.config.customUserAgent)
+    } else {
+      const cleanedUa = view.webContents
+        .getUserAgent()
+        .replace(/\s+Electron\/\S+/gi, '')
+        .replace(/\s+omnidesk\/\S+/gi, '')
+        .trim()
+      view.webContents.setUserAgent(`${cleanedUa} OmniDesk/${app.getVersion()}`)
     }
 
     const wc = view.webContents
